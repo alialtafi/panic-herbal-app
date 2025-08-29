@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سازنده آیکون اپلیکیشن</title>
+    <style>
+        body {
+            font-family: 'Vazirmatn', system-ui, sans-serif;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        .icon-preview {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            border-radius: 20px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+        }
+        .download-btn {
+            background: #10B981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .download-btn:hover {
+            background: #059669;
+        }
+        .size-info {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 سازنده آیکون اپلیکیشن</h1>
+        <p>آیکون‌های مورد نیاز برای اپلیکیشن دوره گیاهی پانیک</p>
+        
+        <div class="icon-preview">پ</div>
+        
+        <div class="size-info">
+            <h3>📏 سایزهای مورد نیاز:</h3>
+            <ul style="text-align: right; list-style: none; padding: 0;">
+                <li>• 192x192 px - logo192.png</li>
+                <li>• 512x512 px - logo512.png</li>
+                <li>• 144x144 px - favicon.ico</li>
+            </ul>
+        </div>
+        
+        <button class="download-btn" onclick="generateIcon(192)">دانلود 192x192</button>
+        <button class="download-btn" onclick="generateIcon(512)">دانلود 512x512</button>
+        
+        <div style="margin-top: 20px; font-size: 14px; color: #666;">
+            💡 این آیکون‌ها را در پوشه public قرار دهید
+        </div>
+    </div>
+
+    <script>
+        function generateIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // پس‌زمینه gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#10B981');
+            gradient.addColorStop(1, '#059669');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // متن
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.4}px Vazirmatn, system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('پ', size/2, size/2);
+            
+            // دانلود
+            const link = document.createElement('a');
+            link.download = `logo${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
